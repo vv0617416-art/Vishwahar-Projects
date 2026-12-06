@@ -1,0 +1,22 @@
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+
+AUTH_SERVICE_URL = os.getenv("AUTH_SERVICE_URL")
+PLAN_SERVICE_URL = os.getenv("PLAN_SERVICE_URL")
+SUBSCRIPTION_SERVICE_URL = os.getenv("SUBSCRIPTION_SERVICE_URL")
+PAYMENT_SERVICE_URL = os.getenv("PAYMENT_SERVICE_URL")
+NOTIFICATION_SERVICE_URL = os.getenv("NOTIFICATION_SERVICE_URL")
+ANALYTICS_SERVICE_URL = os.getenv("ANALYTICS_SERVICE_URL")
+
+
+SERVICE_URLS = {
+    "auth": AUTH_SERVICE_URL,
+    "plans": PLAN_SERVICE_URL,
+    "subscriptions": SUBSCRIPTION_SERVICE_URL,
+    "payments": PAYMENT_SERVICE_URL,
+    "notifications": NOTIFICATION_SERVICE_URL,
+    "analytics": ANALYTICS_SERVICE_URL,
+}

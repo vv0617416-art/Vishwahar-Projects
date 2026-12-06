@@ -1,0 +1,1 @@
+from app.routes.proxy import router as proxy_router

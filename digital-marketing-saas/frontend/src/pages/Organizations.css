@@ -1,0 +1,220 @@
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.page-header h1 {
+  margin-bottom: 5px;
+}
+
+.page-subtitle {
+  margin: 0;
+  color: #666;
+}
+
+
+/* =====================================================
+   CREATE BUTTON
+===================================================== */
+
+.create-organization-btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 11px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.create-organization-btn:hover {
+  background: #1d4ed8;
+}
+
+
+/* =====================================================
+   FORM CARD
+===================================================== */
+
+.organization-form-card {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  margin-bottom: 25px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.organization-form-card h2 {
+  margin-top: 0;
+  margin-bottom: 5px;
+}
+
+.organization-form-card p {
+  color: #666;
+  margin-bottom: 25px;
+}
+
+
+/* =====================================================
+   FORM
+===================================================== */
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 7px;
+  font-weight: bold;
+  color: #444;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #2563eb;
+}
+
+
+/* =====================================================
+   FORM ACTIONS
+===================================================== */
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.save-organization-btn {
+  background: #16a34a;
+  color: white;
+  border: none;
+  padding: 11px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.save-organization-btn:hover {
+  background: #15803d;
+}
+
+.save-organization-btn:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+.cancel-organization-btn {
+  background: #e5e7eb;
+  color: #333;
+  border: none;
+  padding: 11px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+
+/* =====================================================
+   TABLE
+===================================================== */
+
+.organization-table-container {
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  overflow-x: auto;
+}
+
+.organization-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.organization-table th {
+  background: #f3f4f6;
+  text-align: left;
+  padding: 15px;
+  color: #444;
+  font-size: 14px;
+}
+
+.organization-table td {
+  padding: 15px;
+  border-bottom: 1px solid #e5e7eb;
+  color: #333;
+}
+
+.organization-table tbody tr:hover {
+  background: #f9fafb;
+}
+
+
+/* =====================================================
+   PLAN BADGE
+===================================================== */
+
+.plan-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: #e0e7ff;
+  color: #3730a3;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+
+/* =====================================================
+   EMPTY
+===================================================== */
+
+.empty-box {
+  background: white;
+  padding: 40px;
+  text-align: center;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.empty-box h2 {
+  margin-bottom: 10px;
+}
+
+.empty-box p {
+  color: #666;
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 800px) {
+
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .organization-table th,
+  .organization-table td {
+    padding: 10px;
+    font-size: 13px;
+  }
+
+}

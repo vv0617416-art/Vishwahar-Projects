@@ -1,0 +1,514 @@
+# Event Workshop Registration & Management System
+
+A full-stack Event Workshop Registration & Management System built using FastAPI, MySQL, React, JWT Authentication, Stripe Payments, and Email Notifications.
+
+## Features
+
+### Authentication
+- User registration
+- User login
+- JWT authentication
+- Get current user
+- Role-based access
+- Participant and Admin roles
+
+### Workshop Management
+- Create workshop
+- Get all workshops
+- Get workshop by ID
+- Update workshop
+- Delete workshop
+- Search workshops
+- Pagination
+- Workshop capacity management
+- Available seats management
+- Workshop status management
+
+### Registration Management
+- Register for a workshop
+- View registrations
+- View registration by ID
+- Cancel registration
+- Duplicate registration prevention
+- Full workshop validation
+- Registration start-time validation
+- Available seats automatically updated
+- Participant can view only their own registrations
+- Admin can view all registrations
+
+### Payment
+- Stripe Checkout
+- Payment record creation
+- Stripe Checkout Session
+- Stripe Webhook
+- Payment status tracking
+- Successful payment confirms registration
+- Payment details API
+
+### Email Notifications
+- Registration confirmation email
+- Registration cancellation email
+
+### Admin Dashboard
+- Total workshops
+- Total registrations
+- Total participants
+- Total revenue
+- Most popular workshop
+- Participants per workshop
+- Available seats
+- Monthly registrations
+
+### Testing
+- Pytest automated tests
+- Authentication tests
+- Authorization tests
+- Workshop tests
+- Dashboard tests
+
+---
+
+# Technology Stack
+
+## Backend
+
+- Python
+- FastAPI
+- SQLAlchemy
+- Alembic
+- MySQL
+- Pydantic
+- JWT
+- Passlib
+- Bcrypt
+- Stripe
+- SMTP
+- Pytest
+
+## Frontend
+
+- React
+- Vite
+- Tailwind CSS
+- React Router
+- Axios
+- React Toastify
+
+---
+
+# Project Structure
+
+```text
+event-workshop-system/
+│
+├── backend/
+│   │
+│   ├── app/
+│   │   ├── core/
+│   │   │   ├── config.py
+│   │   │   ├── database.py
+│   │   │   ├── dependencies.py
+│   │   │   └── security.py
+│   │   │
+│   │   ├── models/
+│   │   │   ├── user.py
+│   │   │   ├── workshop.py
+│   │   │   ├── registration.py
+│   │   │   └── payment.py
+│   │   │
+│   │   ├── schemas/
+│   │   │   ├── auth.py
+│   │   │   ├── workshop.py
+│   │   │   ├── registration.py
+│   │   │   └── payment.py
+│   │   │
+│   │   ├── routers/
+│   │   │   ├── auth.py
+│   │   │   ├── workshops.py
+│   │   │   ├── registrations.py
+│   │   │   ├── payments.py
+│   │   │   └── dashboard.py
+│   │   │
+│   │   ├── services/
+│   │   │   ├── email.py
+│   │   │   └── __init__.py
+│   │   │
+│   │   └── main.py
+│   │
+│   ├── alembic/
+│   ├── tests/
+│   │   ├── __init__.py
+│   │   └── test_api.py
+│   │
+│   ├── .env
+│   ├── .env.example
+│   ├── alembic.ini
+│   ├── requirements.txt
+│   └── README.md
+│
+└── frontend/
+
+Database Models
+User
+Stores participant and admin information.
+Fields:
+- id
+- name
+- email
+- hashed_password
+- role
+- is_active
+- created_at
+- updated_at
+Roles:
+participant
+admin
+
+Workshop
+Stores workshop information.
+Fields:
+- id
+- title
+- description
+- speaker
+- date
+- start_time
+- end_time
+- price
+- capacity
+- available_seats
+- status
+- created_at
+- updated_at
+Workshop statuses:
+upcoming
+ongoing
+completed
+cancelled
+
+Registration
+Stores workshop registrations.
+Fields:
+- id
+- user_id
+- workshop_id
+- status
+- created_at
+- updated_at
+Registration statuses:
+pending
+confirmed
+cancelled
+
+A user cannot register for the same workshop more than once.
+Payment
+Stores Stripe payment information.
+Fields:
+- id
+- registration_id
+- stripe_session_id
+- stripe_payment_intent_id
+- amount
+- currency
+- status
+- created_at
+- updated_at
+Payment statuses:
+pending
+success
+failed
+refunded
+
+Environment Setup
+Create a .env file inside the backend folder.
+Example:
+DATABASE_URL=mysql+pymysql://root:your_password@localhost:3306/event_workshop_db
+
+SECRET_KEY=your-super-secret-key
+ALGORITHM=HS256
+ACCESS_TOKEN_EXPIRE_MINUTES=60
+
+STRIPE_SECRET_KEY=your_stripe_secret_key
+STRIPE_WEBHOOK_SECRET=your_stripe_webhook_secret
+
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USERNAME=your_email@gmail.com
+SMTP_PASSWORD=your_gmail_app_password
+SMTP_FROM=your_email@gmail.com
+
+Do not commit the real .env file to GitHub.
+Installation
+Open PowerShell inside the backend folder.
+Create virtual environment:
+python -m venv venv
+
+Activate virtual environment:
+venv\Scripts\activate
+
+Install dependencies:
+pip install -r requirements.txt
+
+Database Setup
+Create the MySQL database:
+CREATE DATABASE event_workshop_db;
+
+Run Alembic migrations:
+alembic upgrade head
+
+Run Backend
+Start FastAPI server:
+uvicorn app.main:app --reload
+
+Backend will run at:
+http://127.0.0.1:8000
+
+Swagger Documentation
+Open:
+http://127.0.0.1:8000/docs
+
+Swagger provides documentation and testing for all APIs.
+API Endpoints
+Authentication
+POST /auth/register
+POST /auth/login
+GET  /auth/me
+
+Workshops
+POST   /workshops
+GET    /workshops
+GET    /workshops/{workshop_id}
+PUT    /workshops/{workshop_id}
+DELETE /workshops/{workshop_id}
+
+Registrations
+POST   /registrations/{workshop_id}
+GET    /registrations
+GET    /registrations/{registration_id}
+DELETE /registrations/{registration_id}
+
+Payments
+POST /payments/create-checkout-session/{registration_id}
+POST /payments/webhook
+GET  /payments/{registration_id}
+
+Dashboard
+GET /dashboard/stats
+GET /dashboard/popular-workshop
+GET /dashboard/participants-per-workshop
+GET /dashboard/available-seats
+GET /dashboard/monthly-registrations
+
+Stripe Payment Flow
+The payment flow works as follows:
+Participant
+     |
+     v
+Register for Workshop
+     |
+     v
+Registration Created
+     |
+     v
+Payment Checkout Session
+     |
+     v
+Stripe Checkout
+     |
+     v
+Payment Successful
+     |
+     v
+Stripe Webhook
+     |
+     v
+Payment Status = SUCCESS
+     |
+     v
+Registration Status = CONFIRMED
+     |
+     v
+Confirmation Email
+
+Stripe webhook is used to confirm the registration after successful payment.
+Stripe CLI
+Start Stripe webhook forwarding:
+stripe listen --forward-to localhost:8000/payments/webhook
+
+The Stripe CLI provides the webhook signing secret.
+Add the current signing secret to .env:
+STRIPE_WEBHOOK_SECRET=your_webhook_secret
+
+Authentication Flow
+Registration:
+POST /auth/register
+
+Login:
+POST /auth/login
+
+The login API returns a JWT access token.
+Use the token in Swagger:
+Authorize
+
+Format:
+Bearer <access_token>
+
+Protected APIs use the JWT token to identify the current user.
+Role-Based Authorization
+There are two roles:
+participant
+admin
+
+Participants can:
+- View workshops
+- Register for workshops
+- Make payments
+- View their registrations
+- Cancel their registrations
+Admins can:
+- Manage workshops
+- View all registrations
+- Access dashboard statistics
+- View payment information
+Email Notification
+SMTP is used for sending emails.
+Confirmation email is sent after successful Stripe payment.
+Cancellation email is sent when a registration is cancelled.
+Gmail SMTP requires a Gmail App Password.
+Testing
+Run all automated tests:
+pytest -v
+
+Current test coverage includes:
+- User registration
+- Duplicate email validation
+- Login
+- Invalid login
+- Current user
+- Workshop not found
+- Admin authorization
+- Workshop listing
+Expected result:
+8 passed
+
+Error Handling
+The API handles common errors such as:
+400 Bad Request
+401 Unauthorized
+403 Forbidden
+404 Not Found
+422 Unprocessable Entity
+500 Internal Server Error
+
+Examples:
+- Duplicate email
+- Invalid login credentials
+- Invalid JWT token
+- Unauthorized admin access
+- Workshop not found
+- Duplicate registration
+- Workshop full
+- Registration after workshop start
+- Payment errors
+Pagination
+Workshop and registration APIs support pagination.
+Example:
+GET /workshops?page=1&limit=10
+
+Example:
+GET /registrations?page=1&limit=10
+
+Search
+Workshops can be searched by title.
+Example:
+GET /workshops?search=FastAPI
+
+Dashboard Reports
+The admin dashboard provides:
+Dashboard Statistics
+Total Workshops
+Total Registrations
+Total Participants
+Total Revenue
+
+Popular Workshop
+Returns the workshop with the highest number of registrations.
+Participants Per Workshop
+Returns participant count for each workshop.
+Available Seats
+Returns capacity and currently available seats for each workshop.
+Monthly Registrations
+Returns registration count grouped by month.
+Application Flow
+User
+ |
+ +---- Register
+ |
+ +---- Login
+ |
+ +---- Browse Workshops
+ |
+ +---- Select Workshop
+ |
+ +---- Register
+ |
+ +---- Stripe Payment
+ |
+ +---- Webhook Confirmation
+ |
+ +---- Confirmation Email
+ |
+ +---- View Registration
+ |
+ +---- Cancel Registration
+ |
+ +---- Cancellation Email
+
+Admin:
+Admin Login
+     |
+     +---- Create Workshop
+     |
+     +---- Update Workshop
+     |
+     +---- Delete Workshop
+     |
+     +---- View Registrations
+     |
+     +---- View Payments
+     |
+     +---- Dashboard
+           |
+           +---- Statistics
+           +---- Popular Workshop
+           +---- Participants
+           +---- Available Seats
+           +---- Monthly Registrations
+
+Security
+The application uses:
+- JWT authentication
+- Password hashing
+- Role-based authorization
+- Protected admin APIs
+- Environment variables for secrets
+- Stripe webhook signature verification
+Sensitive credentials should never be committed to source control.
+Project Status
+Backend implementation completed:
+- Authentication
+- Authorization
+- User management
+- Workshop management
+- Registration management
+- Stripe Checkout
+- Stripe Webhook
+- Payment management
+- Email notifications
+- Admin dashboard
+- SQL reporting queries
+- Automated testing
+- Swagger API documentation
+Backend test result:
+8 passed
+

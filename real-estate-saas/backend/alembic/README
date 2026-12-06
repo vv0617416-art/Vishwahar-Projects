@@ -1,0 +1,55 @@
+# Real Estate Property Management SaaS
+
+## Overview
+
+A SaaS platform for managing rental properties, tenants, leases, payments, maintenance requests, and reports.
+
+---
+
+## Features
+
+- JWT Authentication
+- Role Based Authorization
+- Property Management
+- Property Image Upload
+- Rental Applications
+- Lease Management
+- Stripe Payment Integration
+- Refund Management
+- Maintenance Staff Management
+- Maintenance Request Management
+- Dashboard Analytics
+- Reports
+- Email Notifications
+
+---
+
+## Tech Stack
+
+- FastAPI
+- SQLAlchemy
+- MySQL
+- Alembic
+- JWT
+- Stripe
+- Cloudinary
+- FastAPI-Mail
+
+---
+
+## Installation
+
+```bash
+git clone <repository>
+
+cd backend
+
+python -m venv venv
+
+venv\Scripts\activate
+
+pip install -r requirements.txt
+
+alembic upgrade head
+
+uvicorn app.main:app --reload

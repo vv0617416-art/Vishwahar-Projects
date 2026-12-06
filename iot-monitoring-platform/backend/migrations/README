@@ -1,0 +1,304 @@
+# IoT Monitoring Platform
+
+A full-stack IoT Monitoring Platform built to monitor IoT devices, track sensor readings, manage alerts, and monitor device status in real time. The platform provides role-based access for administrators, operators, and viewers.
+
+## 🚀 Features
+
+### Backend
+- REST API development using FastAPI.
+- JWT-based authentication and role-based authorization.
+- Organization, site, and device management.
+- Sensor readings and device status monitoring.
+- Configurable alert rules based on sensor thresholds.
+- Alert acknowledgement and resolution.
+- Maintenance task management.
+- In-app notifications.
+- Email notifications for alerts using SMTP.
+- Cloudinary integration for device document uploads.
+- WebSocket endpoint for live monitoring updates.
+- SQL database integration using SQLAlchemy.
+- Database migrations using Alembic.
+- Interactive API documentation with Swagger UI.
+
+### Frontend
+- Responsive dashboard built with React and Vite.
+- Dashboard statistics and device monitoring.
+- Device registration and management.
+- Search, filtering, sorting, and pagination.
+- Device details and sensor monitoring.
+- Alerts and notifications management.
+- Maintenance task management.
+- Device document upload and deletion.
+- API integration using Axios.
+- Real-time monitoring support through WebSockets.
+- Role-based UI permissions.
+- Toast notifications for user feedback.
+
+## 🛠️ Technology Stack
+
+| Component | Technologies |
+|---|---|
+| Frontend | React, Vite, Tailwind CSS |
+| Routing | React Router |
+| API Client | Axios |
+| Icons | Lucide React |
+| Notifications | React Toastify |
+| Backend | Python, FastAPI |
+| ORM | SQLAlchemy |
+| Database | MySQL |
+| Migrations | Alembic |
+| Authentication | JWT |
+| Real-time communication | WebSockets |
+| File storage | Cloudinary |
+| Email | SMTP |
+| API testing | Swagger UI |
+
+## 📁 Project Structure
+
+```text
+iot-monitoring-platform/
+├── backend/
+│   ├── app/
+│   │   ├── core/
+│   │   │   └── config.py
+│   │   ├── models/
+│   │   ├── schemas/
+│   │   ├── routers/
+│   │   ├── services/
+│   │   ├── main.py
+│   │   └── ...
+│   ├── alembic/
+│   ├── alembic.ini
+│   ├── requirements.txt
+│   └── .env
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── lib/
+│   │   ├── pages/
+│   │   └── ...
+│   ├── package.json
+│   ├── index.html
+│   └── .env
+│
+└── README.md
+```
+
+## ⚙️ Prerequisites
+
+Install the following before running the project:
+
+- Python
+- Node.js and npm
+- MySQL Server
+- Git (optional)
+
+## 🔧 Backend Setup
+
+### 1. Navigate to the backend directory
+
+```powershell
+cd backend
+```
+
+### 2. Create and activate a virtual environment
+
+```powershell
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+```
+
+### 3. Install dependencies
+
+```powershell
+pip install -r requirements.txt
+```
+
+If the Cloudinary or file-upload packages are missing, install them using:
+
+```powershell
+pip install cloudinary python-multipart
+```
+
+### 4. Configure environment variables
+
+Create a `.env` file inside the `backend` directory.
+
+```env
+DATABASE_URL=mysql+pymysql://USERNAME:PASSWORD@localhost:3306/iot_monitoring
+
+SECRET_KEY=replace_with_a_secure_secret
+ALGORITHM=HS256
+ACCESS_TOKEN_EXPIRE_MINUTES=30
+
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USERNAME=
+SMTP_PASSWORD=
+SMTP_FROM_EMAIL=
+SMTP_USE_TLS=True
+
+CLOUDINARY_CLOUD_NAME=
+CLOUDINARY_API_KEY=
+CLOUDINARY_API_SECRET=
+```
+
+Replace the database credentials and secret values with your own configuration. SMTP and Cloudinary credentials are required only if you want to use those integrations.
+
+Never commit your `.env` file or expose your passwords and API keys.
+
+### 5. Run database migrations
+
+```powershell
+alembic upgrade head
+```
+
+If new model changes have not yet been migrated, review and generate a migration first:
+
+```powershell
+alembic revision --autogenerate -m "add device document fields"
+alembic upgrade head
+```
+
+Generate a migration only when the corresponding schema changes are not already included in your migration history.
+
+### 6. Start the backend server
+
+```powershell
+uvicorn app.main:app --reload
+```
+
+Backend URL: http://127.0.0.1:8000
+
+Swagger API documentation: http://127.0.0.1:8000/docs
+
+ReDoc documentation: http://127.0.0.1:8000/redoc
+
+## 💻 Frontend Setup
+
+### 1. Open another terminal
+
+Navigate to the frontend directory from the project root:
+
+```powershell
+cd frontend
+```
+
+### 2. Install dependencies
+
+```powershell
+npm install
+```
+
+### 3. Configure the API URL
+
+Create a `.env` file inside the `frontend` directory if required.
+
+```env
+VITE_API_URL=http://localhost:8000
+```
+
+### 4. Start the frontend
+
+```powershell
+npm run dev
+```
+
+Frontend URL: http://localhost:5173
+
+Keep both the backend and frontend servers running while using the application.
+
+## 🔐 Authentication and Authorization
+
+The platform uses JWT authentication to protect API endpoints.
+
+Users log in and receive an access token. The frontend sends the token in the Authorization header:
+
+```http
+Authorization: Bearer <access_token>
+```
+
+The platform supports role-based access:
+
+- **Admin:** Manages devices, alert rules, and administrative operations.
+- **Operator:** Monitors devices, acknowledges alerts, and manages assigned maintenance tasks.
+- **Viewer:** Views monitoring information and other permitted resources.
+
+Exact permissions depend on the individual API endpoint.
+
+## 📡 WebSocket Monitoring
+
+The backend provides a WebSocket endpoint for live monitoring:
+
+```text
+ws://localhost:8000/ws/monitor
+```
+
+WebSockets allow the frontend to receive server-pushed updates without repeatedly requesting the same information through REST APIs.
+
+A successful WebSocket connection confirms that the connection is established. Actual live dashboard updates also require the backend to broadcast events and the frontend to process those events.
+
+## ☁️ Device Document Storage
+
+Cloudinary is used to store device-related documents.
+
+The document management functionality supports:
+
+- Uploading supported PDF and image files.
+- Storing document URLs against device records.
+- Viewing uploaded documents.
+- Deleting stored documents.
+
+Cloudinary credentials must be configured on the backend before uploading documents. Database migrations must also be applied for the document fields.
+
+## 📧 Email Notifications
+
+The backend supports SMTP email notifications for alert events.
+
+Configure valid SMTP credentials in the backend `.env` file. Email delivery depends on correct SMTP settings, account permissions, and successful server connectivity.
+
+## 🧪 API Testing
+
+Use Swagger UI to test the backend APIs.
+
+1. Start the backend server.
+2. Open http://127.0.0.1:8000/docs.
+3. Register or log in with a valid user account.
+4. Authorize requests using the returned access token.
+5. Test device, reading, alert, notification, and maintenance endpoints.
+6. Verify the response status codes and database changes.
+
+## 🔄 Application Workflow
+
+1. A user logs in to the platform.
+2. The user accesses the dashboard according to their role.
+3. Devices send or receive sensor readings through the configured data flow.
+4. The backend evaluates readings against configured alert rules.
+5. When a threshold is exceeded, an alert and in-app notification can be created.
+6. Configured SMTP notifications can notify eligible users.
+7. Operators acknowledge alerts and update their assigned maintenance tasks.
+8. WebSockets can deliver live updates to the frontend when the backend broadcasts events.
+
+## 🛡️ Security Notes
+
+- Keep credentials in environment variables.
+- Never commit `.env`, access tokens, or API secrets.
+- Use strong JWT signing secrets.
+- Validate and restrict uploaded files.
+- Enforce authorization on the backend, not only in the frontend.
+- Use HTTPS and secure WebSocket connections in production.
+
+## 📌 Future Improvements
+
+- Automated unit and integration testing.
+- Improved organization-level data isolation.
+- More sensor types and customizable alert conditions.
+- Historical sensor charts and reporting.
+- Production deployment with HTTPS and secure WebSockets.
+- Monitoring, logging, and error reporting.
+
+## 👨‍💻 Project Summary
+
+The IoT Monitoring Platform combines a FastAPI backend and a React frontend to provide device management, sensor monitoring, alert handling, maintenance workflows, notifications, and real-time communication capabilities in a single application.

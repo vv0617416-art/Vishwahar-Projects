@@ -1,0 +1,304 @@
+.content {
+  flex: 1;
+  padding: 35px;
+  background: #f5f7fb;
+  min-height: calc(100vh - 70px);
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.page-header h1 {
+  font-size: 32px;
+  margin: 0;
+}
+
+.add-account-btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.add-account-btn:hover {
+  background: #1d4ed8;
+}
+
+.account-form {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.account-form h2 {
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+.account-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.account-form label {
+  font-weight: 600;
+  margin-top: 5px;
+}
+
+.account-form input,
+.account-form select,
+.account-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.account-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.account-form select:disabled {
+  background: #f3f4f6;
+  cursor: not-allowed;
+}
+
+.form-buttons {
+  margin-top: 10px;
+}
+
+.connect-btn {
+  background: #16a34a;
+  color: white;
+  border: none;
+  padding: 11px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.connect-btn:hover {
+  background: #15803d;
+}
+
+.cancel-btn {
+  background: #6b7280;
+  color: white;
+  border: none;
+  padding: 11px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-left: 10px;
+}
+
+.accounts-table {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+  overflow-x: auto;
+}
+
+.accounts-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.accounts-table th,
+.accounts-table td {
+  padding: 14px;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.accounts-table th {
+  background: #f3f4f6;
+}
+
+.accounts-table tr:hover {
+  background: #f9fafb;
+}
+
+.facebook-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 15px;
+  background: #e8f0fe;
+  color: #1877f2;
+  font-weight: 600;
+}
+
+.connected-status {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 15px;
+  background: #d1fae5;
+  color: #065f46;
+  font-weight: 600;
+}
+
+.no-accounts {
+  text-align: center !important;
+  padding: 35px !important;
+  color: #666;
+}
+.content {
+  padding: 30px;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.page-header p {
+  margin-top: 8px;
+  color: #666;
+}
+
+
+/* LinkedIn Button */
+
+.linkedin-btn {
+  background: #0a66c2;
+  color: white;
+  border: none;
+
+  padding: 12px 22px;
+
+  border-radius: 6px;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.linkedin-btn:hover {
+  background: #004182;
+}
+
+
+/* LinkedIn Card */
+
+.linkedin-card {
+  background: white;
+
+  border: 1px solid #ddd;
+
+  border-radius: 10px;
+
+  padding: 25px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 20px;
+
+  max-width: 700px;
+}
+
+
+/* LinkedIn Icon */
+
+.linkedin-icon {
+  width: 60px;
+  height: 60px;
+
+  background: #0a66c2;
+
+  color: white;
+
+  border-radius: 8px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 32px;
+  font-weight: bold;
+}
+
+
+/* Account Information */
+
+.linkedin-info h2 {
+  margin: 0 0 8px;
+}
+
+.linkedin-info h3 {
+  margin: 5px 0;
+}
+
+.linkedin-info p {
+  color: #666;
+}
+
+
+/* Connected Status */
+
+.connected-status {
+  display: inline-block;
+
+  background: #e7f7ed;
+
+  color: #16803c;
+
+  padding: 6px 12px;
+
+  border-radius: 20px;
+
+  font-size: 13px;
+
+  font-weight: 600;
+}
+
+.connected-time {
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+
+/* Connect Box */
+
+.connect-box {
+  margin-top: 25px;
+
+  max-width: 700px;
+
+  padding: 25px;
+
+  background: #f7f9fc;
+
+  border-radius: 10px;
+
+  border: 1px solid #ddd;
+}
+
+.connect-box h2 {
+  margin-top: 0;
+}
+
+.connect-box p {
+  color: #666;
+}

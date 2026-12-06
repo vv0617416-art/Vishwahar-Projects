@@ -1,0 +1,8 @@
+import redis
+
+# 🔌 Redis connection
+redis_client = redis.Redis(
+    host="localhost",
+    port=6379,
+    decode_responses=True
+)

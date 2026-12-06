@@ -1,0 +1,1 @@
+from app.routes.notification import router as notification_router

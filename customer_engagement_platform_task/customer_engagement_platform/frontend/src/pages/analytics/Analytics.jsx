@@ -1,0 +1,13 @@
+import { useEffect, useState } from "react";
+import { RefreshCw } from "lucide-react";
+import { toast } from "react-toastify";
+import api from "../../api/axios";
+
+export default function Analytics() {
+  const [data, setData] = useState(null); const [loading, setLoading] = useState(true);
+  const load = async () => { setLoading(true); try { const response = await api.get("/analytics/dashboard"); setData(response.data); } catch (error) { toast.error(error.response?.data?.detail || "Unable to load analytics."); } finally { setLoading(false); } };
+  useEffect(() => { load(); }, []);
+  const currency = (value) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(value || 0);
+  const breakdown = (title, values) => <section className="rounded-xl border bg-white p-5"><h2 className="font-bold text-slate-900">{title}</h2><div className="mt-4 space-y-3">{Object.entries(values || {}).length ? Object.entries(values).map(([name,count]) => <div key={name} className="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-3"><span className="text-slate-600">{name}</span><span className="font-bold">{count}</span></div>) : <p className="text-sm text-slate-500">No data available.</p>}</div></section>;
+  return <main className="space-y-6"><div className="flex flex-wrap items-center justify-between gap-3"><div><p className="text-sm font-semibold text-cyan-700">PERFORMANCE INSIGHTS</p><h1 className="mt-1 text-3xl font-bold">Analytics</h1><p className="mt-2 text-slate-500">Customer, pipeline, and activity summaries based on your access level.</p></div><button onClick={load} className="flex items-center gap-2 rounded-lg border bg-white px-4 py-2 text-sm font-semibold"><RefreshCw size={16}/>Refresh</button></div>{loading ? <p className="rounded-xl bg-white p-8 text-center text-slate-500">Loading analytics…</p> : data ? <><div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{[["Customers",data.customers?.total ?? 0],["Deals",data.deals?.total ?? 0],["Pipeline value",currency(data.deals?.total_value)],["Won value",currency(data.deals?.won_value)]].map(([label,value]) => <div key={label} className="rounded-xl border bg-white p-5"><p className="text-sm text-slate-500">{label}</p><p className="mt-2 text-2xl font-bold">{value}</p></div>)}</div><div className="grid gap-5 lg:grid-cols-3">{breakdown("Deals by stage",data.deals?.stage_breakdown)}{breakdown("Activities by type",data.activities?.type_breakdown)}{breakdown("Activities by status",data.activities?.status_breakdown)}</div></> : <div className="rounded-xl bg-white p-8">Analytics data could not be loaded. <button className="ml-2 underline" onClick={load}>Retry</button></div>}</main>;
+}

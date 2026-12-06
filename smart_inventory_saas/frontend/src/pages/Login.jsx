@@ -1,0 +1,234 @@
+
+import { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { toast } from 'react-toastify'
+import {
+  Boxes,
+  Eye,
+  EyeOff,
+  LockKeyhole,
+  Mail,
+} from 'lucide-react'
+
+export default function Login() {
+  const navigate = useNavigate()
+
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
+  const [loading, setLoading] = useState(false)
+
+  async function handleSubmit(event) {
+    event.preventDefault()
+
+    if (!email.trim() || !password) {
+      toast.error('Please enter your email and password')
+      return
+    }
+
+    setLoading(true)
+
+    try {
+      const response = await fetch(
+        'http://127.0.0.1:8005/auth/login',
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: email.trim(),
+            password,
+          }),
+        },
+      )
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(data.detail || 'Login failed')
+      }
+
+      const token =
+        data.access_token || data.token || data.accessToken
+
+      if (!token) {
+        throw new Error(
+          'Access token was not returned by the server',
+        )
+      }
+
+      localStorage.setItem('access_token', token)
+      localStorage.setItem('user_email', email.trim())
+
+      toast.success('Login successful!')
+      navigate('/dashboard')
+    } catch (error) {
+      toast.error(
+        error.message || 'Unable to connect to the backend',
+      )
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  return (
+    <main className="flex min-h-screen items-center justify-center bg-slate-100 px-4 py-10">
+      <section className="grid w-full max-w-5xl overflow-hidden rounded-2xl bg-white shadow-xl md:grid-cols-2">
+        <div className="hidden flex-col justify-between bg-slate-900 p-10 text-white md:flex">
+          <div className="flex items-center gap-3">
+            <div className="rounded-xl bg-blue-600 p-3">
+              <Boxes size={28} />
+            </div>
+
+            <div>
+              <h1 className="text-xl font-bold">StockFlow</h1>
+              <p className="text-sm text-slate-300">
+                Smart Inventory SaaS
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <p className="mb-4 text-sm font-semibold uppercase tracking-widest text-blue-400">
+              Inventory made simple
+            </p>
+
+            <h2 className="text-4xl font-bold leading-tight">
+              Manage your stock.
+              <br />
+              Grow your business.
+            </h2>
+
+            <p className="mt-5 leading-7 text-slate-300">
+              Manage products, track orders, monitor stock levels,
+              and keep your operations organized in one place.
+            </p>
+          </div>
+
+          <p className="text-sm text-slate-400">
+            Smart Inventory & Order Management
+          </p>
+        </div>
+
+        <div className="p-7 sm:p-10 md:p-12">
+          <div className="mb-8 md:hidden">
+            <div className="mb-4 inline-flex rounded-xl bg-blue-600 p-3 text-white">
+              <Boxes size={28} />
+            </div>
+
+            <h1 className="text-2xl font-bold text-slate-900">
+              StockFlow
+            </h1>
+
+            <p className="text-sm text-slate-500">
+              Smart Inventory SaaS
+            </p>
+          </div>
+
+          <h2 className="text-3xl font-bold text-slate-900">
+            Welcome back
+          </h2>
+
+          <p className="mt-2 text-slate-500">
+            Sign in to access your inventory dashboard.
+          </p>
+
+          <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+            <div>
+              <label
+                htmlFor="email"
+                className="mb-2 block text-sm font-semibold text-slate-700"
+              >
+                Email address
+              </label>
+
+              <div className="flex items-center gap-3 rounded-lg border border-slate-300 px-4 focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-100">
+                <Mail size={19} className="text-slate-400" />
+
+                <input
+                  id="email"
+                  type="email"
+                  autoComplete="username"
+                  placeholder="Enter your email"
+                  value={email}
+                  onChange={(event) =>
+                    setEmail(event.target.value)
+                  }
+                  className="w-full py-3 outline-none"
+                  required
+                />
+              </div>
+            </div>
+
+            <div>
+              <label
+                htmlFor="password"
+                className="mb-2 block text-sm font-semibold text-slate-700"
+              >
+                Password
+              </label>
+
+              <div className="flex items-center gap-3 rounded-lg border border-slate-300 px-4 focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-100">
+                <LockKeyhole
+                  size={19}
+                  className="text-slate-400"
+                />
+
+                <input
+                  id="password"
+                  type={showPassword ? 'text' : 'password'}
+                  autoComplete="current-password"
+                  placeholder="Enter your password"
+                  value={password}
+                  onChange={(event) =>
+                    setPassword(event.target.value)
+                  }
+                  className="w-full py-3 outline-none"
+                  required
+                />
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    setShowPassword(!showPassword)
+                  }
+                  className="text-slate-500"
+                  aria-label={
+                    showPassword ? 'Hide password' : 'Show password'
+                  }
+                >
+                  {showPassword ? (
+                    <EyeOff size={19} />
+                  ) : (
+                    <Eye size={19} />
+                  )}
+                </button>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full rounded-lg bg-blue-600 py-3.5 font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {loading ? 'Signing in...' : 'Sign in'}
+            </button>
+          </form>
+
+          <p className="mt-6 text-center text-sm text-slate-600">
+            Don't have an account?{' '}
+            <Link
+              to="/register"
+              className="font-semibold text-blue-600 hover:text-blue-700"
+            >
+              Register
+            </Link>
+          </p>
+
+          <p className="mt-4 text-center text-xs leading-5 text-slate-500">
+            Secure access to your inventory management system.
+          </p>
+        </div>
+      </section>
+    </main>
+  )
+}

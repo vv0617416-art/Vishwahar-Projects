@@ -1,0 +1,89 @@
+from fastapi import APIRouter, Depends, status
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from sqlalchemy.orm import Session
+from jose import JWTError, jwt
+
+from app.db.database import get_db
+from app.models.user import User
+from app.models.token_blacklist import TokenBlacklist
+from app.schemas.user import (
+    UserRegister,
+    UserLogin,
+    UserResponse,
+    TokenResponse,
+    MessageResponse,
+)
+from app.services.auth_service import register_user, authenticate_user
+from app.core.security import create_access_token
+from app.core.dependencies import get_current_user
+from app.core.config import SECRET_KEY, ALGORITHM
+
+router = APIRouter(prefix="/auth", tags=["Authentication"])
+bearer_scheme = HTTPBearer()
+
+
+@router.post(
+    "/register",
+    response_model=UserResponse,
+    status_code=status.HTTP_201_CREATED,
+)
+def register(data: UserRegister, db: Session = Depends(get_db)):
+    return register_user(data, db)
+
+
+@router.post("/login", response_model=TokenResponse)
+def login(data: UserLogin, db: Session = Depends(get_db)):
+    user = authenticate_user(data.email, data.password, db)
+
+    token = create_access_token(user_id=user.id, role=user.role)
+
+    return {"access_token": token, "token_type": "bearer"}
+
+
+@router.post("/logout", response_model=MessageResponse)
+def logout(
+    credentials: HTTPAuthorizationCredentials = Depends(bearer_scheme),
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    token = credentials.credentials
+
+    try:
+        payload = jwt.decode(
+            token,
+            SECRET_KEY,
+            algorithms=[ALGORITHM],
+        )
+        jti = payload.get("jti")
+    except JWTError:
+        jti = None
+
+    if not jti:
+        from fastapi import HTTPException
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid authentication token",
+        )
+
+    existing = db.query(TokenBlacklist).filter(
+        TokenBlacklist.jti == jti
+    ).first()
+
+    if not existing:
+        try:
+            db.add(TokenBlacklist(jti=jti))
+            db.commit()
+        except Exception:
+            db.rollback()
+            from fastapi import HTTPException
+            raise HTTPException(
+                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                detail="Failed to invalidate token",
+            )
+
+    return {"message": "Logged out successfully. Token invalidated."}
+
+
+@router.get("/me", response_model=UserResponse)
+def get_me(current_user: User = Depends(get_current_user)):
+    return current_user

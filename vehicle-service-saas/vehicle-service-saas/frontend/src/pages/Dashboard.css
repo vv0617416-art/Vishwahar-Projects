@@ -1,0 +1,372 @@
+
+.dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f5f7fb;
+}
+
+.dashboard-content {
+  flex: 1;
+  width: 100%;
+  padding: 30px;
+  overflow-x: hidden;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.dashboard-header h1 {
+  font-size: 34px;
+  color: #1e293b;
+  margin-bottom: 5px;
+}
+
+.dashboard-header p {
+  color: #64748b;
+  font-size: 16px;
+}
+
+.refresh-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.refresh-btn:hover {
+  background: #1d4ed8;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  margin-top: 25px;
+}
+
+.dashboard-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 25px;
+  text-align: center;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+  border-left: 5px solid #2563eb;
+  animation: fadeIn .4s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 22px rgba(0,0,0,0.15);
+}
+
+.card-icon {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 55px;
+  height: 55px;
+  margin-bottom: 15px;
+  border-radius: 50%;
+  font-size: 28px;
+  background: rgba(37, 99, 235, 0.12);
+}
+
+.dashboard-card h3 {
+  color: #64748b;
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.dashboard-card h2 {
+  color: #0f172a;
+  font-size: 34px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.dashboard-card.revenue {
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  border-left: 5px solid #1d4ed8;
+}
+
+.dashboard-card.revenue h3,
+.dashboard-card.revenue h2 {
+  color: white;
+}
+
+.revenue .card-icon {
+  background: rgba(255,255,255,0.2);
+}
+
+.dashboard-card.pending {
+  background: linear-gradient(135deg, #f59e0b, #fbbf24);
+  border-left: 5px solid #d97706;
+}
+
+.dashboard-card.pending h3,
+.dashboard-card.pending h2 {
+  color: white;
+}
+
+.pending .card-icon {
+  background: rgba(255,255,255,0.2);
+}
+
+.dashboard-card.success {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  border-left: 5px solid #15803d;
+}
+
+.dashboard-card.success h2,
+.dashboard-card.success h3 {
+  color: white;
+}
+
+.dashboard-card.success .card-icon {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.dashboard-card.danger {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  border-left: 5px solid #b91c1c;
+}
+
+.dashboard-card.danger h2,
+.dashboard-card.danger h3 {
+  color: white;
+}
+
+.dashboard-card.danger .card-icon {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.summary-section {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  margin-top: 35px;
+}
+
+.summary-card {
+  background: white;
+  border-radius: 14px;
+  padding: 25px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+  transition: .3s;
+}
+
+.summary-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0,0,0,.12);
+}
+
+.summary-card h3 {
+  color: #1e293b;
+  margin-bottom: 18px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid #e5e7eb;
+  transition: .3s;
+}
+
+.summary-row:hover {
+  padding-left: 10px;
+  background: #f8fafc;
+}
+
+.summary-row:last-child {
+  border-bottom: none;
+}
+
+.summary-row span {
+  color: #64748b;
+}
+
+.summary-row strong {
+  color: #0f172a;
+  font-weight: bold;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.loading h2 {
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    opacity: .5;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: .5;
+  }
+}
+
+.recent-section {
+  margin-top: 30px;
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,.1);
+}
+
+.recent-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+.recent-table th,
+.recent-table td {
+  border: 1px solid #ddd;
+  padding: 12px;
+  text-align: center;
+}
+
+.recent-table th {
+  background: #2563eb;
+  color: white;
+}
+
+.status-badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  color: white;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.status-badge.pending {
+  background: orange;
+}
+
+.status-badge.completed {
+  background: green;
+}
+
+.status-badge.cancelled {
+  background: red;
+}
+
+/* =========================
+   Charts
+========================= */
+
+.charts-section {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  margin-top: 35px;
+}
+
+.chart-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  transition: 0.3s;
+}
+
+.chart-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+}
+
+.chart-card h3 {
+  margin-bottom: 18px;
+  color: #1e293b;
+  text-align: center;
+}
+
+.revenue-chart {
+  margin-top: 30px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1400px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 1100px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .summary-section {
+    grid-template-columns: 1fr;
+  }
+
+  .charts-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .dashboard-content {
+    padding: 20px;
+  }
+
+  .dashboard-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-section {
+    grid-template-columns: 1fr;
+  }
+
+  .refresh-btn {
+    width: 100%;
+  }
+
+}

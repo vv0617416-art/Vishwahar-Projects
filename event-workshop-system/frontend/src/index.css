@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Design tokens
+   Every page already uses Tailwind's blue / gray / red / green / yellow
+   scales, so remapping them here restyles the whole app at once.
+   brand  = deep teal   (blue-* scale)
+   neutral = cool mineral grey (gray-* / slate-* scales)
+------------------------------------------------------------------- */
+@theme {
+  --font-sans: "Figtree", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Bricolage Grotesque", "Figtree", ui-sans-serif, system-ui, sans-serif;
+
+  --color-blue-50: #eaf4f2;
+  --color-blue-100: #d4e9e5;
+  --color-blue-200: #abd3cc;
+  --color-blue-300: #7db6ad;
+  --color-blue-400: #4b958b;
+  --color-blue-500: #2a7a70;
+  --color-blue-600: #145f57;
+  --color-blue-700: #0f4a44;
+  --color-blue-800: #0b3935;
+  --color-blue-900: #082b28;
+
+  --color-gray-50: #f7f9f9;
+  --color-gray-100: #eef2f1;
+  --color-gray-200: #dfe5e4;
+  --color-gray-300: #c6d0ce;
+  --color-gray-400: #96a4a2;
+  --color-gray-500: #667674;
+  --color-gray-600: #4e5d5b;
+  --color-gray-700: #374543;
+  --color-gray-800: #232f2e;
+  --color-gray-900: #121c1b;
+
+  --color-slate-200: #dfe5e4;
+  --color-slate-500: #667674;
+  --color-slate-700: #374543;
+  --color-slate-800: #232f2e;
+
+  --color-green-100: #d9f0e1;
+  --color-green-600: #1f8a4c;
+  --color-green-700: #166a3a;
+
+  --color-yellow-100: #fbecc4;
+  --color-yellow-600: #a8700a;
+  --color-yellow-700: #85580a;
+
+  --color-red-50: #fdf1ef;
+  --color-red-100: #fbdcd7;
+  --color-red-200: #f3b8b0;
+  --color-red-500: #d8483a;
+  --color-red-600: #bf3427;
+  --color-red-700: #9c291e;
+
+  --radius-md: 0.5rem;
+  --radius-lg: 0.875rem;
+
+  --shadow-sm: 0 1px 2px rgb(18 28 27 / 0.05), 0 2px 8px rgb(18 28 27 / 0.04);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    min-width: 320px;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.55;
+    background: var(--color-gray-100);
+    color: var(--color-gray-900);
+    font-variant-numeric: tabular-nums;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+  }
+
+  h1 { font-weight: 700; }
+  h2, h3 { font-weight: 600; }
+
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  a { text-decoration: none; color: inherit; }
+
+  input, textarea, select {
+    font: inherit;
+    background-color: #fff;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  input:focus,
+  textarea:focus,
+  select:focus {
+    outline: none;
+    border-color: var(--color-blue-600);
+    box-shadow: 0 0 0 3px rgb(20 95 87 / 0.16);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-blue-500);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-blue-600);
+    color: #fff;
+  }
+
+  /* Buttons that use the brand colour get a firmer press feel */
+  button.bg-blue-600:not(:disabled):active { transform: translateY(1px); }
+
+  /* Tables */
+  table { border-collapse: collapse; }
+  thead th {
+    font-weight: 600;
+    color: var(--color-gray-600);
+    background: var(--color-gray-50);
+  }
+  tbody tr:hover { background: var(--color-gray-50); }
+}
+
+/* ------------------------------------------------------------------
+   Toast notifications
+------------------------------------------------------------------- */
+:root {
+  --toastify-color-success: #1f8a4c;
+  --toastify-color-error: #bf3427;
+  --toastify-color-info: #145f57;
+  --toastify-color-warning: #a8700a;
+  --toastify-font-family: var(--font-sans);
+}
+
+.Toastify__toast {
+  border-radius: 12px;
+  border: 1px solid var(--color-gray-200);
+  box-shadow: 0 8px 24px rgb(18 28 27 / 0.12);
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--color-gray-900);
+}
+
+/* ------------------------------------------------------------------
+   Navbar + auth screens
+------------------------------------------------------------------- */
+.nav-scroll {
+  scrollbar-width: none;
+}
+.nav-scroll::-webkit-scrollbar { display: none; }
+
+.auth-panel {
+  background-color: var(--color-blue-900);
+  background-image:
+    radial-gradient(circle at 12% 8%, rgb(75 149 139 / 0.35), transparent 42%),
+    repeating-linear-gradient(
+      135deg,
+      rgb(255 255 255 / 0.035) 0 1px,
+      transparent 1px 14px
+    );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--color-gray-100); }
+::-webkit-scrollbar-thumb { background: var(--color-gray-300); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-gray-400); }

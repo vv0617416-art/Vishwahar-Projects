@@ -1,0 +1,4 @@
+-- Backup of auth users before manager_id migration
+INSERT INTO users (`id`, `full_name`, `email`, `hashed_password`, `role`, `is_active`, `created_at`) VALUES (1, 'vishwa', 'vishwa@gmail.com', '$2b$12$x4F/ITXPv12JhNA.67PwueBKcI5CaJo5uee6BVofroOOYIiXSkbgW', 'Admin', 1, '2026-10-21 06:23:33');
+INSERT INTO users (`id`, `full_name`, `email`, `hashed_password`, `role`, `is_active`, `created_at`) VALUES (2, 'Sales Manager', 'manager@gmail.com', '$2b$12$LwuSxVuBiKt4NYfWTiAap.laOYLp0eMt.syVkyq1hI7D4lMwoNEBq', 'Sales Manager', 1, '2026-10-22 11:29:03');
+INSERT INTO users (`id`, `full_name`, `email`, `hashed_password`, `role`, `is_active`, `created_at`) VALUES (3, 'Sales Representative', 'representative@gmail.com', '$2b$12$GmTL1/SVdNUb.2h4l4XDeuyM4mDd86NwajJzLIXNRN1F9QlBbW0Aq', 'Sales Representative', 1, '2026-10-22 11:32:07');

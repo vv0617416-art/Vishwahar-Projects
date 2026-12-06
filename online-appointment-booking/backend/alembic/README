@@ -1,0 +1,522 @@
+# Online Appointment & Service Booking System
+
+## Project Overview
+
+The Online Appointment & Service Booking System is a full-stack web application that allows customers to view available services, select available time slots, book appointments, and make online payments.
+
+The admin can manage services, create availability slots, view appointments, view customer payments, and monitor basic revenue statistics.
+
+---
+
+## Project Flow
+
+### Admin Flow
+
+1. Admin logs in.
+2. Admin creates and manages services.
+3. Admin creates availability slots for the services.
+4. Customers can then view the available services and slots.
+5. Admin can view customer appointments.
+6. Admin can view customer payment details.
+7. Admin can view basic revenue statistics.
+
+### Customer Flow
+
+1. Customer registers an account.
+2. Customer logs in.
+3. Customer views available services.
+4. Customer searches for a service.
+5. Customer views service details.
+6. Customer selects an available time slot.
+7. Customer books an appointment.
+8. Customer makes an online payment using Stripe Checkout.
+9. Stripe webhook confirms the payment.
+10. After successful payment, a confirmation email is sent to the customer.
+11. Customer can view and cancel their appointments.
+
+---
+
+# Technology Stack
+
+## Backend
+
+- Python
+- FastAPI
+- SQLAlchemy
+- MySQL
+- Alembic
+- Pydantic
+- JWT Authentication
+- Stripe Checkout
+- Stripe Webhooks
+- SMTP Email
+- Pytest
+
+## Frontend
+
+- React
+- Vite
+- Tailwind CSS
+- React Router
+- Axios
+- React Toastify
+
+---
+
+# User Roles
+
+## Admin
+
+Admin can:
+
+- Login
+- Create services
+- Update services
+- Delete services
+- Create availability slots
+- View appointments
+- View customer payment details
+- View dashboard statistics
+- View total revenue
+
+## Customer
+
+Customer can:
+
+- Register
+- Login
+- View services
+- Search services
+- View service details
+- View available slots
+- Book appointments
+- Make online payments
+- View appointments
+- View appointment details
+- Cancel appointments
+
+---
+
+# Backend Features
+
+## Authentication
+
+The backend provides JWT-based authentication.
+
+### Endpoints
+
+```text
+POST /auth/register
+POST /auth/login
+GET  /auth/me
+
+Service Management
+Admin can create, update, and delete services.
+Customers can view and search active services.
+Endpoints
+POST   /services
+GET    /services
+GET    /services/{id}
+PUT    /services/{id}
+DELETE /services/{id}
+
+Service listing supports:
+- Pagination
+- Search
+- Total count
+- Total pages
+Example:
+GET /services?page=1&limit=10&search=consultation
+
+Availability Slots
+Admin can create availability slots for services.
+Customers can view available slots for a selected service and date.
+Endpoints
+POST   /availability/slots
+GET    /appointments/slots
+DELETE /availability/slots/{id}
+
+Example:
+GET /appointments/slots?service_id=1&date=2026-10-10
+
+Appointment Management
+Customers can book available slots.
+The system prevents double booking of the same slot.
+Customers can:
+- Create appointments
+- View their appointments
+- View appointment details
+- Cancel appointments
+Endpoints
+POST   /appointments
+GET    /appointments
+GET    /appointments/{id}
+DELETE /appointments/{id}
+
+Appointment statuses:
+BOOKED
+CANCELLED
+COMPLETED
+
+When an appointment is cancelled, the availability slot becomes available again.
+Online Payment
+Stripe Checkout is used for online payments.
+Payment Flow
+Customer
+   ↓
+Select Service
+   ↓
+Select Available Slot
+   ↓
+Book Appointment
+   ↓
+Create Stripe Checkout Session
+   ↓
+Stripe Payment
+   ↓
+Stripe Webhook
+   ↓
+Payment Status = SUCCESS
+   ↓
+Confirmation Email
+
+Payment Endpoints
+POST /payments/create-checkout-session
+POST /payments/webhook
+
+Payment statuses:
+PENDING
+SUCCESS
+FAILED
+REFUNDED
+
+The payment is marked as successful only after receiving confirmation from the Stripe webhook.
+Email Notification
+After a successful Stripe payment, the system sends a confirmation email to the customer.
+The email contains:
+- Customer name
+- Appointment ID
+- Service name
+- Appointment date
+- Appointment time
+- Payment status
+SMTP is used for sending emails.
+Admin Dashboard
+The admin dashboard provides basic statistics:
+- Total Services
+- Total Appointments
+- Completed Appointments
+- Cancelled Appointments
+- Total Revenue
+Dashboard Endpoint
+GET /admin/dashboard
+
+Admin Appointment Management
+Admin can view customer appointment details.
+Endpoint
+GET /admin/appointments
+
+The appointment list supports pagination.
+Admin can view:
+- Customer name
+- Customer email
+- Service
+- Appointment date
+- Appointment time
+- Appointment status
+- Notes
+Admin Payment Management
+Admin can view customer payment details.
+Endpoint
+GET /admin/payments
+
+Admin can view:
+- Payment ID
+- Appointment ID
+- Customer name
+- Customer email
+- Service name
+- Payment amount
+- Payment status
+- Payment date
+Database Models
+The project contains the following main database tables:
+User
+Service
+AvailabilitySlot
+Appointment
+Payment
+
+User
+Stores customer and admin information.
+Service
+Stores service details such as:
+- Name
+- Description
+- Price
+- Duration
+- Active status
+AvailabilitySlot
+Stores:
+- Service
+- Date
+- Start time
+- End time
+- Slot status
+Appointment
+Stores:
+- Customer
+- Service
+- Slot
+- Appointment status
+- Notes
+- Created date
+Payment
+Stores:
+- Appointment
+- Stripe session ID
+- Stripe payment intent ID
+- Amount
+- Currency
+- Payment status
+Backend Project Structure
+backend/
+│
+├── app/
+│   ├── core/
+│   │   ├── config.py
+│   │   ├── database.py
+│   │   ├── dependencies.py
+│   │   └── security.py
+│   │
+│   ├── models/
+│   │   ├── user.py
+│   │   ├── service.py
+│   │   ├── availability_slot.py
+│   │   ├── appointment.py
+│   │   └── payment.py
+│   │
+│   ├── schemas/
+│   │   ├── auth.py
+│   │   ├── service.py
+│   │   ├── availability.py
+│   │   ├── appointment.py
+│   │   ├── payment.py
+│   │   └── admin.py
+│   │
+│   ├── routers/
+│   │   ├── auth.py
+│   │   ├── services.py
+│   │   ├── availability.py
+│   │   ├── appointments.py
+│   │   ├── payments.py
+│   │   └── admin.py
+│   │
+│   ├── services/
+│   │   ├── email.py
+│   │   ├── stripe.py
+│   │   └── queries.py
+│   │
+│   └── main.py
+│
+├── alembic/
+├── tests/
+├── .env
+├── .env.example
+└── requirements.txt
+
+Frontend Project Structure
+frontend/
+│
+├── src/
+│   ├── components/
+│   │   ├── Navbar.jsx
+│   │   └── ProtectedRoute.jsx
+│   │
+│   ├── pages/
+│   │   ├── auth/
+│   │   │   ├── Login.jsx
+│   │   │   └── Register.jsx
+│   │   │
+│   │   ├── services/
+│   │   │   ├── Services.jsx
+│   │   │   └── ServiceDetails.jsx
+│   │   │
+│   │   ├── appointments/
+│   │   │   ├── BookAppointment.jsx
+│   │   │   ├── Appointments.jsx
+│   │   │   └── AppointmentDetails.jsx
+│   │   │
+│   │   └── admin/
+│   │       ├── AdminDashboard.jsx
+│   │       ├── AdminServices.jsx
+│   │       ├── AdminAppointments.jsx
+│   │       └── AdminPayments.jsx
+│   │
+│   ├── services/
+│   │   └── api.js
+│   │
+│   ├── App.jsx
+│   ├── main.jsx
+│   └── index.css
+│
+├── package.json
+└── vite.config.js
+
+Frontend Routes
+Customer Routes
+/login
+/register
+/services
+/services/:id
+/book/:serviceId
+/appointments
+/appointments/:id
+
+Admin Routes
+/admin/dashboard
+/admin/services
+/admin/appointments
+/admin/payments
+
+API Integration
+Axios is used to communicate between the React frontend and FastAPI backend.
+The API base URL is:
+http://127.0.0.1:8000
+
+JWT token is automatically added to authenticated API requests using an Axios interceptor.
+Authentication
+JWT authentication is used to protect customer and admin routes.
+The frontend stores:
+access_token
+user
+
+Protected routes check the user's role before allowing access.
+Notifications
+React Toastify is used for frontend notifications such as:
+- Login success
+- Registration success
+- Appointment booking success
+- Payment success
+- Cancellation success
+- API errors
+Browser alert() is not used.
+Testing
+Pytest is used for backend API testing.
+The project includes tests for:
+1. Customer registration
+2. Customer login
+3. Invalid login
+4. Service listing
+5. Service pagination
+6. Availability slot creation
+7. Appointment booking
+8. Duplicate slot booking prevention
+9. Unauthorized appointment access
+10. Payment checkout API
+Run tests using:
+python -m pytest -v
+
+Expected result:
+10 passed
+
+Environment Variables
+Create a .env file inside the backend folder.
+Example:
+DATABASE_URL=mysql+pymysql://root:your_password@localhost:3306/appointment_booking
+
+SECRET_KEY=your-secret-key
+ALGORITHM=HS256
+ACCESS_TOKEN_EXPIRE_MINUTES=60
+
+STRIPE_SECRET_KEY=sk_test_your_stripe_secret_key
+STRIPE_WEBHOOK_SECRET=whsec_your_stripe_webhook_secret
+
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USERNAME=your-email@gmail.com
+SMTP_PASSWORD=your-gmail-app-password
+
+Do not commit the .env file to GitHub.
+Backend Setup
+Go to the backend folder:
+cd backend
+
+Create virtual environment:
+python -m venv venv
+
+Activate the virtual environment on Windows:
+venv\Scripts\activate
+
+Install dependencies:
+pip install -r requirements.txt
+
+Run database migrations:
+alembic upgrade head
+
+Start the FastAPI server:
+uvicorn app.main:app --reload
+
+Backend will run at:
+http://127.0.0.1:8000
+
+Swagger documentation:
+http://127.0.0.1:8000/docs
+
+Frontend Setup
+Go to the frontend folder:
+cd frontend
+
+Install dependencies:
+npm install
+
+Start the React application:
+npm run dev
+
+Frontend will run at:
+http://localhost:5173
+
+Stripe Webhook
+For local Stripe webhook testing, Stripe CLI can be used.
+Forward Stripe events to:
+http://127.0.0.1:8000/payments/webhook
+
+The webhook is responsible for confirming successful payments.
+Complete Application Flow
+ADMIN
+  ↓
+Login
+  ↓
+Create Services
+  ↓
+Create Availability Slots
+  ↓
+CUSTOMER
+  ↓
+Register
+  ↓
+Login
+  ↓
+View Services
+  ↓
+View Service Details
+  ↓
+Select Available Slot
+  ↓
+Book Appointment
+  ↓
+Make Stripe Payment
+  ↓
+Stripe Webhook Confirms Payment
+  ↓
+Payment Status = SUCCESS
+  ↓
+Confirmation Email Sent
+  ↓
+ADMIN
+  ↓
+View Appointments
+  ↓
+View Customer Payments
+  ↓
+View Revenue

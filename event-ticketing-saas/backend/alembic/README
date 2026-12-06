@@ -1,0 +1,596 @@
+Event Management & Ticketing SaaS
+
+A full-stack Event Management & Ticketing SaaS platform built with FastAPI, React, MySQL, SQLAlchemy, Alembic, JWT, Stripe, and Cloudinary.
+
+Features
+
+Authentication & Authorization
+
+User registration
+
+User login
+
+JWT authentication
+
+Role-based access control
+
+Protected frontend routes
+
+User Roles
+
+Super Admin
+
+Organizer
+
+Customer
+
+Staff
+
+Super Admin
+
+Super Admin
+├── Dashboard
+├── Organizations
+└── Subscription Plans
+
+Features:
+
+View dashboard
+
+Manage organizations
+
+Create subscription plans
+
+View subscription plans
+
+Organizer
+
+Organizer
+├── Dashboard
+├── Events
+├── Ticket Types
+├── Event Staff
+└── Subscription
+
+Features:
+
+Create, view, update and delete events
+
+Upload event banners
+
+Manage event status
+
+Manage ticket types
+
+Manage event staff
+
+View subscription plans
+
+Subscribe using Stripe
+
+Verify subscription payment
+
+View current subscription
+
+Cancel subscription
+
+Example subscription:
+
+Basic Plan
+Price: ₹999
+Duration: 30 Days
+Maximum Events: 5
+Status: Active
+
+Customer
+
+Customer
+├── Dashboard
+├── Events
+├── Bookings
+├── Payments
+└── Tickets
+
+Customers can:
+
+View active events
+
+Book tickets
+
+View bookings
+
+Make payments
+
+View tickets
+
+Staff
+
+Staff
+├── Dashboard
+└── Scan Ticket
+
+Staff can:
+
+View dashboard
+
+Scan and validate tickets
+
+Subscription System
+
+Each subscription plan contains:
+
+Plan Name
+Description
+Price
+Duration
+Maximum Events
+Status
+Active / Inactive
+
+Subscription flow:
+
+Organizer
+    ↓
+View Subscription Plans
+    ↓
+Select Plan
+    ↓
+Subscribe & Pay
+    ↓
+Stripe Checkout
+    ↓
+Payment Successful
+    ↓
+Payment Verification
+    ↓
+Organizer Subscription Created
+    ↓
+Status = Active
+
+Stripe Test Mode is used. Webhooks are not used in the current implementation.
+
+Stripe Payment
+
+Frontend
+    ↓
+FastAPI Backend
+    ↓
+Stripe Checkout
+    ↓
+Payment
+    ↓
+Payment Verification
+    ↓
+Database
+
+Test card:
+
+Card Number: 4242 4242 4242 4242
+Expiry: Any future date
+CVC: Any 3 digits
+ZIP: Any valid ZIP
+
+Cloudinary
+
+Cloudinary is used for event banner image uploads.
+
+Frontend
+    ↓
+FastAPI Upload API
+    ↓
+Cloudinary
+    ↓
+Image URL
+    ↓
+Database
+
+QR Codes
+
+QR code functionality is included for ticket validation.
+
+/qr_codes
+
+PDF Tickets
+
+Generated PDF tickets are served through:
+
+/pdf_tickets
+
+Database
+
+Database:
+
+event_ticketing_db
+
+Main tables:
+
+users
+organizations
+events
+ticket_types
+bookings
+tickets
+event_staff
+payments
+subscription_plans
+organizer_subscriptions
+
+Relationships:
+
+Organization
+    │
+    └── Events
+          │
+          ├── Ticket Types
+          └── Event Staff
+
+Organizer
+    │
+    └── Organizer Subscription
+              │
+              └── Subscription Plan
+
+Customer
+    │
+    └── Bookings
+          │
+          └── Tickets
+
+Technology Stack
+
+Backend
+
+Python
+FastAPI
+SQLAlchemy
+Alembic
+MySQL
+PyMySQL
+JWT
+Pydantic
+Stripe
+Cloudinary
+
+Frontend
+
+React
+Vite
+React Router
+Axios
+JavaScript
+
+Backend Structure
+
+backend/
+│
+├── app/
+│   ├── core/
+│   │   ├── config.py
+│   │   ├── deps.py
+│   │   └── security.py
+│   │
+│   ├── db/
+│   │   └── database.py
+│   │
+│   ├── models/
+│   │   ├── user.py
+│   │   ├── organization.py
+│   │   ├── event.py
+│   │   ├── ticket_type.py
+│   │   ├── booking.py
+│   │   ├── ticket.py
+│   │   ├── event_staff.py
+│   │   ├── payment.py
+│   │   ├── subscription_plan.py
+│   │   └── organizer_subscription.py
+│   │
+│   ├── schemas/
+│   │   ├── subscription_plan.py
+│   │   ├── organizer_subscription.py
+│   │   └── ...
+│   │
+│   ├── routes/
+│   │   ├── auth.py
+│   │   ├── organizations.py
+│   │   ├── events.py
+│   │   ├── ticket_types.py
+│   │   ├── bookings.py
+│   │   ├── payments.py
+│   │   ├── tickets.py
+│   │   ├── event_staff.py
+│   │   ├── subscription.py
+│   │   └── dashboard.py
+│   │
+│   ├── utils/
+│   │   └── cloudinary_upload.py
+│   │
+│   └── main.py
+│
+├── alembic/
+├── alembic.ini
+├── requirements.txt
+└── .env
+
+Frontend Structure
+
+frontend/
+│
+├── src/
+│   ├── components/
+│   │   ├── Navbar.jsx
+│   │   ├── Sidebar.jsx
+│   │   └── ProtectedRoute.jsx
+│   │
+│   ├── layouts/
+│   │   └── MainLayout.jsx
+│   │
+│   ├── pages/
+│   │   ├── Login.jsx
+│   │   ├── Register.jsx
+│   │   ├── superadmin/
+│   │   │   ├── Dashboard.jsx
+│   │   │   ├── Organizations.jsx
+│   │   │   └── SubscriptionPlans.jsx
+│   │   ├── organizer/
+│   │   │   ├── Dashboard.jsx
+│   │   │   ├── Events.jsx
+│   │   │   ├── TicketTypes.jsx
+│   │   │   ├── EventStaff.jsx
+│   │   │   ├── Subscription.jsx
+│   │   │   └── SubscriptionSuccess.jsx
+│   │   ├── customer/
+│   │   │   ├── Dashboard.jsx
+│   │   │   ├── Events.jsx
+│   │   │   ├── Bookings.jsx
+│   │   │   ├── Payments.jsx
+│   │   │   └── Tickets.jsx
+│   │   └── staff/
+│   │       ├── Dashboard.jsx
+│   │       └── ScanTicket.jsx
+│   │
+│   ├── services/
+│   │   └── api.js
+│   │
+│   └── App.jsx
+│
+└── package.json
+
+Role-Based Navigation
+
+Super Admin
+
+Dashboard
+Organizations
+Subscription Plans
+
+Organizer
+
+Dashboard
+Events
+Ticket Types
+Event Staff
+Subscription
+
+Customer
+
+Dashboard
+Events
+Bookings
+Payments
+Tickets
+
+Staff
+
+Dashboard
+Scan Ticket
+
+API Endpoints
+
+Authentication
+
+POST /auth/register
+POST /auth/login
+
+Organizations
+
+POST /organizations
+GET /organizations
+PUT /organizations/{organization_id}
+
+Events
+
+POST /events/
+GET /events/
+GET /events/{event_id}
+PUT /events/{event_id}
+DELETE /events/{event_id}
+POST /events/{event_id}/upload-banner
+
+Ticket Types
+
+POST /ticket-types
+GET /ticket-types
+PUT /ticket-types/{id}
+DELETE /ticket-types/{id}
+
+Bookings
+
+POST /bookings
+GET /bookings
+GET /bookings/{id}
+
+Payments
+
+POST /payments/create
+
+Tickets
+
+GET /tickets
+GET /tickets/{id}
+
+Subscriptions
+
+GET  /subscriptions/plans
+POST /subscriptions/plans
+GET  /subscriptions/available-plans
+POST /subscriptions/subscribe
+POST /subscriptions/verify-payment
+GET  /subscriptions/my-subscription
+PATCH /subscriptions/cancel
+
+Backend Setup
+
+Create virtual environment:
+
+python -m venv venv
+
+Activate:
+
+venv\Scripts\activate
+
+Install dependencies:
+
+pip install -r requirements.txt
+
+Run migrations:
+
+alembic upgrade head
+
+Start FastAPI:
+
+python -m uvicorn app.main:app --reload
+
+Backend:
+
+http://127.0.0.1:8000
+
+Swagger:
+
+http://127.0.0.1:8000/docs
+
+Frontend Setup
+
+Install dependencies:
+
+npm install
+
+Start React:
+
+npm run dev
+
+Frontend:
+
+http://localhost:5173
+
+Environment Variables
+
+Create .env inside the backend:
+
+DATABASE_URL=mysql+pymysql://root:YOUR_PASSWORD@localhost/event_ticketing_db
+
+SECRET_KEY=your_secret_key
+ALGORITHM=HS256
+ACCESS_TOKEN_EXPIRE_MINUTES=60
+
+STRIPE_SECRET_KEY=your_stripe_test_secret_key
+
+CLOUDINARY_CLOUD_NAME=your_cloud_name
+CLOUDINARY_API_KEY=your_api_key
+CLOUDINARY_API_SECRET=your_api_secret
+
+MAIL_USERNAME=your_email
+MAIL_PASSWORD=your_app_password
+MAIL_FROM=your_email
+MAIL_PORT=587
+MAIL_SERVER=smtp.gmail.com
+MAIL_STARTTLS=True
+MAIL_SSL_TLS=False
+
+Do not commit real credentials to GitHub. Add .env to .gitignore.
+
+Alembic
+
+Create migration:
+
+alembic revision --autogenerate -m "migration message"
+
+Apply migration:
+
+alembic upgrade head
+
+Current subscription migration contains:
+
+subscription_plans
+organizer_subscriptions
+
+Subscription Event Limit
+
+The subscription plan contains:
+
+max_events
+
+Example:
+
+Basic Plan
+Maximum Events: 5
+
+Intended behavior:
+
+Event 1 → Allowed
+Event 2 → Allowed
+Event 3 → Allowed
+Event 4 → Allowed
+Event 5 → Allowed
+Event 6 → Blocked
+
+The backend should enforce the limit so it cannot be bypassed through Swagger or direct API requests.
+
+Project Status
+
+Authentication             ✅
+JWT Authorization          ✅
+Role Based Access          ✅
+
+Super Admin                ✅
+Organizations              ✅
+Subscription Plans         ✅
+
+Organizer Dashboard        ✅
+Event Management           ✅
+Ticket Types               ✅
+Event Staff                ✅
+Organizer Subscription     ✅
+Stripe Subscription        ✅
+Payment Verification       ✅
+
+Customer Dashboard         ✅
+Bookings                   ✅
+Payments                   ✅
+Tickets                    ✅
+
+Staff Dashboard            ✅
+Ticket Scanning            ✅
+
+Cloudinary Upload          ✅
+QR Code                    ✅
+PDF Tickets                ✅
+
+Maximum Event Enforcement  ⏳
+Subscription Expiry        ⏳
+Advanced Analytics         ⏳
+
+Future Improvements
+
+1. Enforce maximum event limit
+2. Display events used / remaining
+3. Subscription expiry handling
+4. Prevent event creation after expiry
+5. Subscription payment history
+6. Event search and filtering
+7. Advanced dashboard analytics
+8. Email notifications
+9. Production deployment
+
+License
+
+This project is developed as an Event Management & Ticketing SaaS application.

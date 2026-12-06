@@ -1,0 +1,256 @@
+# 🏥 Hospital & Clinic Management SaaS
+
+A full-stack Hospital & Clinic Management SaaS application built using FastAPI, React, MySQL, JWT Authentication, Stripe Payment Integration, Email Notifications, and PDF Report Generation.
+
+---
+
+# 🚀 Features
+
+## Authentication
+- User Registration
+- User Login
+- JWT Authentication
+- Role Based Authorization
+
+---
+
+## Roles
+
+- Super Admin
+- Hospital Admin
+- Doctor
+- Receptionist
+- Lab Technician
+- Patient
+
+---
+
+## Hospital Management
+
+- Create Hospital
+- Update Hospital
+- View Hospitals
+- Multi Hospital Support
+
+---
+
+## Patient Management
+
+- Add Patient
+- Update Patient
+- Delete Patient
+- View Patients
+
+---
+
+## Doctor Management
+
+- Add Doctor
+- Update Doctor
+- Delete Doctor
+- View Doctors
+
+---
+
+## Appointment Management
+
+- Book Appointment
+- Update Appointment
+- Cancel Appointment
+- View Appointments
+
+---
+
+## Prescription Management
+
+- Create Prescription
+- Update Prescription
+- Delete Prescription
+- Patient View Prescription
+- Download Prescription PDF
+
+---
+
+## Lab Test Management
+
+- Create Lab Test
+- Update Lab Test
+- Delete Lab Test
+- Patient View Lab Reports
+- Download Lab Report PDF
+
+---
+
+## Invoice Management
+
+- Create Invoice
+- Update Invoice
+- Delete Invoice
+- Payment Status
+
+---
+
+## Payment Management
+
+- Stripe Payment Integration
+- Create Payment Intent
+- Confirm Payment
+- Payment Status
+- Email Notification
+
+---
+
+## Dashboard
+
+Role Based Dashboard
+
+- Hospital Admin Dashboard
+- Doctor Dashboard
+- Receptionist Dashboard
+- Lab Technician Dashboard
+- Patient Dashboard
+
+---
+
+# 🛠 Tech Stack
+
+## Backend
+
+- FastAPI
+- SQLAlchemy
+- MySQL
+- Alembic
+- JWT Authentication
+- Stripe
+- ReportLab
+- FastAPI Mail
+
+## Frontend
+
+- React
+- Vite
+- Axios
+- React Router
+- React Toastify
+
+---
+
+# 📂 Project Structure
+
+Backend
+
+```
+app/
+│
+├── core/
+├── db/
+├── models/
+├── routes/
+├── schemas/
+├── utils/
+├── main.py
+```
+
+Frontend
+
+```
+src/
+│
+├── components/
+├── pages/
+├── services/
+├── App.jsx
+```
+
+---
+
+# 🔐 Authentication
+
+JWT Token Based Authentication
+
+Protected APIs use:
+
+```
+Authorization: Bearer <JWT Token>
+```
+
+---
+
+
+
+---
+
+# 📄 PDF Reports
+
+- Prescription PDF Download
+- Lab Report PDF Download
+
+---
+
+# 📧 Email Notifications
+
+Emails are automatically sent for
+
+- Payment Success
+- Appointment Notifications
+
+---
+
+# 🗄 Database
+
+MySQL
+
+Main Tables
+
+- users
+- hospitals
+- patients
+- doctors
+- appointments
+- prescriptions
+- lab_tests
+- invoices
+- payments
+
+---
+
+# ▶ Run Backend
+
+```bash
+uvicorn app.main:app --reload
+```
+
+Backend URL
+
+```
+http://127.0.0.1:8000
+```
+
+Swagger
+
+```
+http://127.0.0.1:8000/docs
+```
+
+---
+
+# ▶ Run Frontend
+
+```bash
+npm install
+npm run dev
+```
+
+Frontend URL
+
+```
+http://localhost:5173
+```
+
+---
+
+# 👨‍💻 Developed By
+
+Vishwa
+
+Hospital & Clinic Management SaaS Project

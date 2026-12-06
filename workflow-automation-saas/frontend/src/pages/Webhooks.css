@@ -1,0 +1,312 @@
+
+.webhooks-page {
+  width: 100%;
+  color: #172033;
+}
+
+.webhooks-header {
+  margin-bottom: 25px;
+}
+
+.webhook-back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 22px;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: #657087;
+  cursor: pointer;
+}
+
+.webhooks-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.webhooks-eyebrow {
+  color: #6048ed;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.webhooks-title-row h1 {
+  margin: 8px 0;
+  font-size: 30px;
+}
+
+.webhooks-title-row p,
+.webhook-panel-heading p {
+  margin: 0;
+  color: #8791a6;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.webhook-refresh-button,
+.webhook-copy-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 13px;
+  border: 1px solid #e3e7ef;
+  border-radius: 9px;
+  background: #fff;
+  color: #172033;
+  cursor: pointer;
+}
+
+.webhook-panel {
+  margin-bottom: 22px;
+  padding: 24px;
+  border: 1px solid #e7eaf1;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgb(28 39 70 / 3%);
+}
+
+.webhook-panel-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 22px;
+}
+
+.webhook-panel-heading h2 {
+  margin: 0 0 7px;
+  font-size: 17px;
+}
+
+.webhook-panel-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #f0edff;
+  color: #6048ed;
+}
+
+.webhook-select,
+.webhook-input,
+.webhook-textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px 13px;
+  border: 1px solid #dfe4ed;
+  border-radius: 9px;
+  outline: none;
+  background: #fff;
+  color: #172033;
+  font: inherit;
+  font-size: 13px;
+}
+
+.webhook-select:focus,
+.webhook-input:focus,
+.webhook-textarea:focus {
+  border-color: #6048ed;
+  box-shadow: 0 0 0 3px rgb(96 72 237 / 10%);
+}
+
+.webhook-workflow-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+  color: #657087;
+  font-size: 12px;
+}
+
+.webhook-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 9px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.webhook-status.enabled {
+  background: #e9f9ef;
+  color: #198754;
+}
+
+.webhook-status.disabled {
+  background: #fff0f0;
+  color: #dc3545;
+}
+
+.webhook-field-label,
+.webhook-form label {
+  display: block;
+  margin-bottom: 9px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.webhook-url-row {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.webhook-url-row .webhook-input {
+  flex: 1;
+  min-width: 0;
+  background: #f8f9fc;
+}
+
+.webhook-copy-button {
+  flex-shrink: 0;
+}
+
+.webhook-copy-button:disabled,
+.webhook-refresh-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.webhook-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 17px;
+  padding: 13px;
+  border-radius: 9px;
+  background: #fff8e8;
+  color: #8a6416;
+}
+
+.webhook-note svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.webhook-note p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.webhook-form {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.webhook-textarea {
+  resize: vertical;
+  font-family: Consolas, monospace;
+  line-height: 1.6;
+}
+
+.webhook-help {
+  margin: 0;
+  color: #8791a6;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.webhook-send-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 9px;
+  background: #6048ed;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.webhook-send-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.webhook-response-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.webhook-response-meta > span:last-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #8791a6;
+  font-size: 12px;
+}
+
+.webhook-panel-icon.response-success {
+  background: #e9f9ef;
+  color: #198754;
+}
+
+.webhook-panel-icon.response-failed {
+  background: #fff0f0;
+  color: #dc3545;
+}
+
+.webhook-response-json {
+  box-sizing: border-box;
+  width: 100%;
+  max-height: 420px;
+  margin: 0;
+  padding: 16px;
+  overflow: auto;
+  border-radius: 10px;
+  background: #f5f6fa;
+  color: #39445a;
+  font-family: Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.webhook-spin {
+  animation: webhook-rotation 1s linear infinite;
+}
+
+@keyframes webhook-rotation {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 700px) {
+  .webhooks-title-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .webhook-panel {
+    padding: 17px;
+  }
+
+  .webhook-url-row {
+    flex-direction: column;
+  }
+
+  .webhook-copy-button {
+    align-self: flex-start;
+  }
+}
